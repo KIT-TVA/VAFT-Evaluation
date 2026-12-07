@@ -1,0 +1,5 @@
+BackSliding,BreakIn,Balcony,FrontWindow,BackWindow,BalconyWindow,Door,FrontDoor,FrontSliding
+BackSliding,BreakIn,FrontWindow,BackWindow,BackDoor,Door,FrontSliding
+BreakIn,Balcony,FrontWindow,BalconyWindow,Door,FrontDoor,FrontSliding
+BreakIn,BackDoor,Door,FrontDoor
+BreakIn,BackDoor,Door

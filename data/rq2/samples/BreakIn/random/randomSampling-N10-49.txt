@@ -1,0 +1,10 @@
+BackSliding,BreakIn,FrontWindow,BackWindow,Door,FrontDoor,FrontSliding
+BackSliding,BreakIn,FrontWindow,BackWindow,BackDoor,Door,FrontSliding
+BreakIn,BackDoor,Door,FrontDoor
+BreakIn,Balcony,FrontWindow,FrontTilt+Turn,BalconyWindow,Door,FrontDoor
+BackSliding,BreakIn,Balcony,FrontWindow,BackWindow,BalconyWindow,Door,FrontDoor,FrontSliding
+BreakIn,FrontWindow,BackTilt+Turn,BackWindow,FrontTilt+Turn,Door,FrontDoor
+BreakIn,Balcony,FrontWindow,BackTilt+Turn,BackWindow,FrontTilt+Turn,BalconyWindow,Door,FrontDoor
+BreakIn,FrontWindow,BackDoor,FrontTilt+Turn,Door
+BreakIn,FrontWindow,BackTilt+Turn,BackWindow,BackDoor,FrontTilt+Turn,Door
+BreakIn,Door,FrontDoor

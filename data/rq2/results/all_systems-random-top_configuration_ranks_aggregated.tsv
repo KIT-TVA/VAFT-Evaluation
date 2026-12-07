@@ -1,0 +1,12 @@
+project	sample_size	mean_rank_among_all_configurations	median_rank_among_all_configurations	mean_disruption_probability	median_disruption_probability	total_configurations
+BreakIn	all_configurations	1.0	1.0	0.03240955	0.03240955	12
+BodyComfortSystem	all_configurations	1.0	1.0	0.009128645	0.009128645	11616
+BodyComfortSystem	N726	8.36	1.0	0.0091276087	0.009128645	11616
+BodyComfortSystem	N1452	2.26	1.0	0.009128577199999998	0.009128645	11616
+BodyComfortSystem	N2904	1.0	1.0	0.009128644999999998	0.009128645	11616
+BodyComfortSystem	N5808	1.0	1.0	0.009128644999999998	0.009128645	11616
+Pipeline	all_configurations	1.0	1.0	0.05983195	0.05983195	27776
+Pipeline	N1736	14.04	10.5	0.059058084	0.05927285	27776
+Pipeline	N3472	6.56	5.0	0.059509760999999994	0.059649	27776
+Pipeline	N6944	3.76	2.0	0.059682955	0.05976485	27776
+Pipeline	N13888	1.96	2.0	0.059777715	0.05976485	27776

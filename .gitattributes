@@ -1,0 +1,2 @@
+# rq1.py and rq2.py can be started directly on Linux and macOS (./rq1.py), which needs LF line endings
+*.py text eol=lf

@@ -1,0 +1,9 @@
+project	sample_size	feature	all_configurations_impact	samples_with_configuration_pairs	total_configuration_pairs	mean_configuration_pairs_per_sample	mean_signed_deviation	median_signed_deviation	mean_absolute_deviation	median_absolute_deviation
+BreakIn	N1	BackDoor	0.018682472	0	5	0.0				
+BreakIn	N1	FrontDoor	0.00862025	0	5	0.0				
+BreakIn	N2	BackDoor	0.018682472	0	5	0.0				
+BreakIn	N2	FrontDoor	0.00862025	1	5	0.02	-1.39e-05	-1.39e-05	1.39e-05	1.39e-05
+BreakIn	N5	BackDoor	0.018682472	11	5	0.24	5.715727e-06	6.878e-06	3.3757364e-05	4.5678e-05
+BreakIn	N5	FrontDoor	0.00862025	18	5	0.4	3.475e-06	8.2e-06	9.969444e-06	9e-06
+BreakIn	N10	BackDoor	0.018682472	36	5	1.04	-1.78075e-06	2.6278e-05	4.4048972e-05	3.76975e-05
+BreakIn	N10	FrontDoor	0.00862025	39	5	1.12	1.354274e-06	8.2e-06	8.546581e-06	8.2e-06

@@ -1,0 +1,1382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+clock t;
+const int N_attackNODES = 500;
+const int N_failNODES = 500;
+broadcast chan activate[N_attackNODES];
+broadcast chan attack_succ[N_attackNODES];
+broadcast chan attack_fail[N_attackNODES];
+broadcast chan fail[N_failNODES];
+broadcast chan c;
+broadcast chan disrupt[N_attackNODES];
+broadcast chan feat_model[N_attackNODES];
+clock cost;
+broadcast chan caught[N_attackNODES];
+broadcast chan try[N_attackNODES];
+</declaration>
+	<template>
+		<name>FM_activate</name>
+		<parameter>int feature</parameter>
+		<location id="id0" x="0" y="0">
+			<name x="-17" y="-34">Init</name>
+			<committed/>
+		</location>
+		<location id="id1" x="212" y="0">
+			<name x="202" y="-34">Goal</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id2">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="0" y="25">feat_model[feature]!</label>
+		</transition>
+	</template>
+	<template>
+		<name>FM_deactivate</name>
+		<parameter>int feature</parameter>
+		<location id="id3" x="0" y="0">
+		</location>
+		<init ref="id3"/>
+	</template>
+	<template>
+		<name x="5" y="5">BE_uniform</name>
+		<parameter>int id, int feature, int tmin, int tmax, int p_succ, int p_fail, int a, int r, bool Enable</parameter>
+		<declaration>// Place local declarations here.
+clock x;
+
+
+
+</declaration>
+		<location id="id4" x="-212" y="-212">
+			<name x="-222" y="-246">goal_reached_before</name>
+		</location>
+		<location id="id5" x="127" y="-110">
+			<name x="102" y="-144">Execution</name>
+			<urgent/>
+		</location>
+		<location id="id6" x="476" y="-25">
+			<name x="459" y="-16">Failure</name>
+		</location>
+		<location id="id7" x="272" y="-25">
+			<name x="195" y="-8">wait_fail</name>
+			<committed/>
+		</location>
+		<location id="id8" x="484" y="-204">
+			<name x="459" y="-187">Disr</name>
+		</location>
+		<location id="id9" x="289" y="-204">
+			<name x="204" y="-238">wait_sucess</name>
+			<committed/>
+		</location>
+		<location id="id10" x="-42" y="-110">
+			<name x="-76" y="-144">Activated</name>
+			<label kind="invariant" x="-110" y="-76">x&lt;=tmax &amp;&amp; cost'==r</label>
+		</location>
+		<location id="id11" x="-212" y="-110">
+			<name x="-246" y="-85">Enabled</name>
+			<committed/>
+		</location>
+		<location id="id12" x="-399" y="-110">
+			<name x="-493" y="-144">feature_activated</name>
+		</location>
+		<location id="id13" x="-646" y="-110">
+			<name x="-656" y="-144">Init</name>
+			<label kind="invariant" x="-705" y="-93">cost'==0</label>
+		</location>
+		<branchpoint id="id14" x="238" y="-110"/>
+		<init ref="id13"/>
+		<transition id="id15">
+			<source ref="id12"/>
+			<target ref="id11"/>
+			<label kind="guard" x="-331" y="-110">Enable</label>
+			<label kind="synchronisation" x="-348" y="-136">activate[id]?</label>
+		</transition>
+		<transition id="id16">
+			<source ref="id11"/>
+			<target ref="id4"/>
+			<label kind="synchronisation" x="-204" y="-170">c?</label>
+		</transition>
+		<transition id="id17">
+			<source ref="id10"/>
+			<target ref="id5"/>
+			<label kind="guard" x="17" y="-127">x&gt;tmin</label>
+		</transition>
+		<transition id="id18">
+			<source ref="id5"/>
+			<target ref="id14"/>
+		</transition>
+		<transition id="id19">
+			<source ref="id14"/>
+			<target ref="id7"/>
+			<label kind="probability" x="195" y="-76">p_fail</label>
+		</transition>
+		<transition id="id20">
+			<source ref="id14"/>
+			<target ref="id9"/>
+			<label kind="probability" x="195" y="-178">p_succ</label>
+		</transition>
+		<transition id="id21">
+			<source ref="id7"/>
+			<target ref="id6"/>
+		</transition>
+		<transition id="id22">
+			<source ref="id9"/>
+			<target ref="id8"/>
+			<label kind="synchronisation" x="323" y="-229">disrupt[id]!</label>
+		</transition>
+		<transition id="id23">
+			<source ref="id11"/>
+			<target ref="id10"/>
+			<label kind="assignment" x="-204" y="-102">cost=cost+a, x=0</label>
+		</transition>
+		<transition id="id24">
+			<source ref="id13"/>
+			<target ref="id12"/>
+			<label kind="synchronisation" x="-620" y="-102">feat_model[feature]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>BE_expo</name>
+		<parameter>int id, int feature, double lambda, int p_succ, int p_fail, int a, int r, bool Enable</parameter>
+		<declaration>clock k;</declaration>
+		<location id="id25" x="-493" y="-85">
+			<name x="-510" y="-59">wait</name>
+			<committed/>
+		</location>
+		<location id="id26" x="-493" y="-238">
+			<name x="-544" y="-272">goal_reached_before</name>
+			<label kind="invariant" x="-476" y="-246">cost'==0</label>
+		</location>
+		<location id="id27" x="-161" y="-85">
+			<name x="-186" y="-119">Execution</name>
+			<urgent/>
+		</location>
+		<location id="id28" x="161" y="0">
+			<name x="144" y="9">Failure</name>
+			<label kind="invariant" x="177" y="-17">cost'==0</label>
+		</location>
+		<location id="id29" x="-25" y="0">
+			<name x="-109" y="9">Wait_failure</name>
+			<committed/>
+		</location>
+		<location id="id30" x="170" y="-144">
+			<name x="145" y="-127">Disr</name>
+			<label kind="invariant" x="187" y="-161">cost'==0</label>
+		</location>
+		<location id="id31" x="-8" y="-144">
+			<name x="-85" y="-195">Wait_success</name>
+			<committed/>
+		</location>
+		<location id="id32" x="-323" y="-85">
+			<name x="-357" y="-119">Activated</name>
+			<label kind="invariant" x="-333" y="-68">k'==r</label>
+			<label kind="exponentialrate" x="-348" y="-51">lambda</label>
+		</location>
+		<location id="id33" x="-731" y="-85">
+			<name x="-807" y="-119">feature_activated</name>
+		</location>
+		<location id="id34" x="-994" y="-85">
+			<name x="-1004" y="-119">Init</name>
+			<label kind="invariant" x="-1053" y="-68">cost'==0</label>
+		</location>
+		<branchpoint id="id35" x="-86" y="-85"/>
+		<init ref="id34"/>
+		<transition id="id36">
+			<source ref="id33"/>
+			<target ref="id25"/>
+			<label kind="guard" x="-637" y="-110">Enable</label>
+			<label kind="synchronisation" x="-663" y="-76">activate[id]?</label>
+		</transition>
+		<transition id="id37">
+			<source ref="id25"/>
+			<target ref="id26"/>
+			<label kind="synchronisation" x="-485" y="-179">c?</label>
+		</transition>
+		<transition id="id38">
+			<source ref="id32"/>
+			<target ref="id27"/>
+			<label kind="assignment" x="-297" y="-85">cost=cost+r</label>
+		</transition>
+		<transition id="id39">
+			<source ref="id27"/>
+			<target ref="id35"/>
+		</transition>
+		<transition id="id40">
+			<source ref="id35"/>
+			<target ref="id29"/>
+			<label kind="probability" x="-93" y="-51">p_fail</label>
+		</transition>
+		<transition id="id41">
+			<source ref="id35"/>
+			<target ref="id31"/>
+			<label kind="probability" x="-76" y="-127">p_succ</label>
+		</transition>
+		<transition id="id42">
+			<source ref="id29"/>
+			<target ref="id28"/>
+		</transition>
+		<transition id="id43">
+			<source ref="id31"/>
+			<target ref="id30"/>
+			<label kind="synchronisation" x="8" y="-170">disrupt[id]!</label>
+		</transition>
+		<transition id="id44">
+			<source ref="id25"/>
+			<target ref="id32"/>
+			<label kind="assignment" x="-459" y="-85">cost=cost+a</label>
+		</transition>
+		<transition id="id45">
+			<source ref="id34"/>
+			<target ref="id33"/>
+			<label kind="synchronisation" x="-977" y="-76">feat_model[feature]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>BE_instantfail</name>
+		<parameter>int id, int feature, int p_succ, int[0,10000000] p_fail</parameter>
+		<location id="id46" x="-195" y="-110">
+		</location>
+		<location id="id47" x="59" y="-204">
+			<name x="49" y="-238">Disr</name>
+		</location>
+		<location id="id48" x="-187" y="-204">
+			<urgent/>
+		</location>
+		<location id="id49" x="-561" y="-212">
+			<urgent/>
+		</location>
+		<location id="id50" x="-782" y="-212">
+			<name x="-858" y="-246">feature_activated</name>
+		</location>
+		<location id="id51" x="-1037" y="-212">
+			<name x="-1047" y="-246">Init</name>
+		</location>
+		<branchpoint id="id52" x="-408" y="-204"/>
+		<init ref="id51"/>
+		<transition id="id53">
+			<source ref="id49"/>
+			<target ref="id52"/>
+		</transition>
+		<transition id="id54">
+			<source ref="id50"/>
+			<target ref="id49"/>
+			<label kind="synchronisation" x="-739" y="-204">activate[id]?</label>
+		</transition>
+		<transition id="id55">
+			<source ref="id52"/>
+			<target ref="id46"/>
+			<label kind="probability" x="-323" y="-144">p_fail</label>
+		</transition>
+		<transition id="id56">
+			<source ref="id48"/>
+			<target ref="id47"/>
+			<label kind="synchronisation" x="-127" y="-229">disrupt[id]!</label>
+		</transition>
+		<transition id="id57">
+			<source ref="id52"/>
+			<target ref="id48"/>
+			<label kind="probability" x="-348" y="-204">p_succ</label>
+		</transition>
+		<transition id="id58">
+			<source ref="id51"/>
+			<target ref="id50"/>
+			<label kind="synchronisation" x="-1020" y="-203">feat_model[feature]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>OR</name>
+		<parameter>int id, int feature, int input1, int input2</parameter>
+		<location id="id59" x="-569" y="306">
+			<name x="-579" y="272">Disr</name>
+		</location>
+		<location id="id60" x="-25" y="170">
+		</location>
+		<location id="id61" x="-561" y="153">
+			<name x="-629" y="144">PreDisr</name>
+			<committed/>
+		</location>
+		<location id="id62" x="-34" y="-119">
+			<name x="-44" y="-153">Wait</name>
+		</location>
+		<location id="id63" x="-272" y="-119">
+			<committed/>
+		</location>
+		<location id="id64" x="-484" y="-119">
+			<committed/>
+		</location>
+		<location id="id65" x="-688" y="-119">
+			<name x="-764" y="-153">feature_activated</name>
+		</location>
+		<location id="id66" x="-943" y="-119">
+			<name x="-953" y="-153">Init</name>
+		</location>
+		<init ref="id66"/>
+		<transition id="id67">
+			<source ref="id61"/>
+			<target ref="id59"/>
+			<label kind="synchronisation" x="-561" y="221">disrupt[id]!</label>
+		</transition>
+		<transition id="id68">
+			<source ref="id62"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="-722" y="-17">disrupt[input2]?</label>
+			<nail x="-612" y="-34"/>
+		</transition>
+		<transition id="id69">
+			<source ref="id62"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="-493" y="-17">attack_succ[input1]?</label>
+			<nail x="-493" y="-25"/>
+		</transition>
+		<transition id="id70">
+			<source ref="id62"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="-255" y="246">fail[input2]?</label>
+			<nail x="-111" y="212"/>
+			<nail x="-340" y="272"/>
+		</transition>
+		<transition id="id71">
+			<source ref="id62"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="-348" y="153">fail[input1]?</label>
+			<nail x="-119" y="153"/>
+		</transition>
+		<transition id="id72">
+			<source ref="id62"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="-297" y="102">disrupt[input1]?</label>
+			<nail x="-170" y="85"/>
+		</transition>
+		<transition id="id73">
+			<source ref="id62"/>
+			<target ref="id61"/>
+			<label kind="synchronisation" x="-340" y="34">attack_succ[input2]?</label>
+		</transition>
+		<transition id="id74">
+			<source ref="id62"/>
+			<target ref="id60"/>
+			<label kind="synchronisation" x="-29" y="8">attack_fail[input2]?</label>
+		</transition>
+		<transition id="id75">
+			<source ref="id62"/>
+			<target ref="id60"/>
+			<label kind="synchronisation" x="17" y="-136">attack_fail[input1]?</label>
+			<nail x="136" y="-119"/>
+			<nail x="187" y="17"/>
+		</transition>
+		<transition id="id76">
+			<source ref="id63"/>
+			<target ref="id62"/>
+			<label kind="synchronisation" x="-254" y="-136">activate[input2]!</label>
+		</transition>
+		<transition id="id77">
+			<source ref="id64"/>
+			<target ref="id63"/>
+			<label kind="synchronisation" x="-450" y="-136">activate[input1]!</label>
+		</transition>
+		<transition id="id78">
+			<source ref="id65"/>
+			<target ref="id64"/>
+			<label kind="synchronisation" x="-654" y="-110">activate[id]?</label>
+		</transition>
+		<transition id="id79">
+			<source ref="id66"/>
+			<target ref="id65"/>
+			<label kind="synchronisation" x="-926" y="-110">feat_model[feature]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>AND</name>
+		<parameter>int id, int feature, int input1, int input2</parameter>
+		<location id="id80" x="-399" y="102">
+		</location>
+		<location id="id81" x="289" y="93">
+			<name x="297" y="59">Disr</name>
+		</location>
+		<location id="id82" x="280" y="-153">
+			<committed/>
+		</location>
+		<location id="id83" x="34" y="-153">
+		</location>
+		<location id="id84" x="-187" y="-153">
+		</location>
+		<location id="id85" x="-374" y="-153">
+			<committed/>
+		</location>
+		<location id="id86" x="-578" y="-153">
+			<committed/>
+		</location>
+		<location id="id87" x="-739" y="-153">
+			<name x="-815" y="-187">feature_activated</name>
+		</location>
+		<location id="id88" x="-994" y="-153">
+			<name x="-1004" y="-187">Init</name>
+		</location>
+		<init ref="id88"/>
+		<transition id="id89">
+			<source ref="id83"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="119" y="-68">disrupt[input1]?</label>
+			<nail x="119" y="-68"/>
+			<nail x="238" y="-68"/>
+		</transition>
+		<transition id="id90">
+			<source ref="id83"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="119" y="-127">fail[input1]?</label>
+			<nail x="119" y="-102"/>
+			<nail x="229" y="-102"/>
+		</transition>
+		<transition id="id91">
+			<source ref="id83"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="119" y="-331">disrupt[input2]?</label>
+			<nail x="42" y="-161"/>
+			<nail x="76" y="-314"/>
+			<nail x="323" y="-314"/>
+		</transition>
+		<transition id="id92">
+			<source ref="id83"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="94" y="-280">attack_succ[input2]?</label>
+			<nail x="76" y="-263"/>
+			<nail x="246" y="-263"/>
+		</transition>
+		<transition id="id93">
+			<source ref="id83"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="102" y="-238">fail[input2]?</label>
+			<nail x="68" y="-212"/>
+			<nail x="255" y="-212"/>
+		</transition>
+		<transition id="id94">
+			<source ref="id83"/>
+			<target ref="id80"/>
+			<label kind="synchronisation" x="-51" y="119">attack_fail[input2]?</label>
+			<nail x="127" y="8"/>
+			<nail x="-144" y="178"/>
+		</transition>
+		<transition id="id95">
+			<source ref="id84"/>
+			<target ref="id80"/>
+			<label kind="synchronisation" x="-297" y="-25">attack_fail[input2]?</label>
+		</transition>
+		<transition id="id96">
+			<source ref="id83"/>
+			<target ref="id80"/>
+			<label kind="synchronisation" x="-178" y="51">attack_fail[input1]?</label>
+			<nail x="76" y="-8"/>
+		</transition>
+		<transition id="id97">
+			<source ref="id84"/>
+			<target ref="id80"/>
+			<label kind="synchronisation" x="-544" y="-51">attack_fail[input1]?</label>
+			<nail x="-408" y="-85"/>
+		</transition>
+		<transition id="id98">
+			<source ref="id82"/>
+			<target ref="id81"/>
+			<label kind="synchronisation" x="297" y="-34">disrupt[id]!</label>
+		</transition>
+		<transition id="id99">
+			<source ref="id84"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-169" y="-331">disrupt[input2]?</label>
+			<nail x="-229" y="-297"/>
+			<nail x="-187" y="-314"/>
+			<nail x="8" y="-314"/>
+			<nail x="51" y="-306"/>
+		</transition>
+		<transition id="id100">
+			<source ref="id84"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-187" y="-289">attack_succ[input2]?</label>
+			<nail x="-204" y="-263"/>
+			<nail x="8" y="-272"/>
+		</transition>
+		<transition id="id101">
+			<source ref="id84"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-169" y="-238">fail[input2]?</label>
+			<nail x="-187" y="-221"/>
+			<nail x="17" y="-221"/>
+		</transition>
+		<transition id="id102">
+			<source ref="id84"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-170" y="-68">disrupt[input1]?</label>
+			<nail x="-212" y="-93"/>
+			<nail x="-204" y="-76"/>
+			<nail x="17" y="-68"/>
+		</transition>
+		<transition id="id103">
+			<source ref="id84"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-144" y="-119">fail[input1]?</label>
+			<nail x="-187" y="-93"/>
+			<nail x="0" y="-93"/>
+		</transition>
+		<transition id="id104">
+			<source ref="id83"/>
+			<target ref="id82"/>
+			<label kind="synchronisation" x="76" y="-178">attack_succ[input1]?</label>
+		</transition>
+		<transition id="id105">
+			<source ref="id84"/>
+			<target ref="id83"/>
+			<label kind="synchronisation" x="-161" y="-178">attack_succ[input1]?</label>
+		</transition>
+		<transition id="id106">
+			<source ref="id85"/>
+			<target ref="id84"/>
+			<label kind="synchronisation" x="-357" y="-178">activate[input2]!</label>
+		</transition>
+		<transition id="id107">
+			<source ref="id86"/>
+			<target ref="id85"/>
+			<label kind="synchronisation" x="-552" y="-178">activate[input1]!</label>
+		</transition>
+		<transition id="id108">
+			<source ref="id87"/>
+			<target ref="id86"/>
+			<label kind="synchronisation" x="-714" y="-144">activate[id]?</label>
+		</transition>
+		<transition id="id109">
+			<source ref="id88"/>
+			<target ref="id87"/>
+			<label kind="synchronisation" x="-986" y="-136">feat_model[feature]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>AND_3</name>
+		<parameter>int id, int feature, int input1, int input2, int input3</parameter>
+		<location id="id110" x="-399" y="102">
+		</location>
+		<location id="id111" x="535" y="8">
+			<name x="543" y="-26">Disr</name>
+		</location>
+		<location id="id112" x="280" y="-153">
+		</location>
+		<location id="id113" x="34" y="-153">
+		</location>
+		<location id="id114" x="-187" y="-153">
+		</location>
+		<location id="id115" x="-646" y="-153">
+			<committed/>
+		</location>
+		<location id="id116" x="-850" y="-153">
+			<committed/>
+		</location>
+		<location id="id117" x="-1215" y="-153">
+		</location>
+		<location id="id118" x="-1028" y="-153">
+		</location>
+		<location id="id119" x="-433" y="-153">
+			<committed/>
+		</location>
+		<location id="id120" x="510" y="-153">
+			<committed/>
+		</location>
+		<init ref="id117"/>
+		<transition id="id121">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="298" y="-170">disrupt[input2]?</label>
+		</transition>
+		<transition id="id122">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="332" y="-348">attack_succ[input3]?</label>
+			<nail x="314" y="-331"/>
+			<nail x="476" y="-331"/>
+		</transition>
+		<transition id="id123">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="332" y="-246">attack_succ[input2]?</label>
+			<nail x="314" y="-229"/>
+			<nail x="476" y="-229"/>
+		</transition>
+		<transition id="id124">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="341" y="-76">disrupt[input1]?</label>
+			<nail x="323" y="-59"/>
+			<nail x="476" y="-59"/>
+		</transition>
+		<transition id="id125">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="332" y="-280">disrupt[input3]?</label>
+			<nail x="314" y="-263"/>
+			<nail x="476" y="-263"/>
+		</transition>
+		<transition id="id126">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="349" y="-110">fail[input1]?</label>
+			<nail x="331" y="-93"/>
+			<nail x="467" y="-93"/>
+		</transition>
+		<transition id="id127">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="332" y="-212">fail[input2]?</label>
+			<nail x="314" y="-195"/>
+			<nail x="476" y="-195"/>
+		</transition>
+		<transition id="id128">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="314" y="-144">attack_succ[input1]?</label>
+			<nail x="348" y="-119"/>
+			<nail x="450" y="-119"/>
+		</transition>
+		<transition id="id129">
+			<source ref="id112"/>
+			<target ref="id120"/>
+			<label kind="synchronisation" x="332" y="-314">fail[input3]?</label>
+			<nail x="314" y="-297"/>
+			<nail x="476" y="-297"/>
+		</transition>
+		<transition id="id130">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="94" y="-382">attack_succ[input3]?</label>
+			<nail x="76" y="-365"/>
+			<nail x="272" y="-365"/>
+		</transition>
+		<transition id="id131">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="94" y="-408">disrupt[input3]?</label>
+			<nail x="76" y="-391"/>
+			<nail x="272" y="-391"/>
+		</transition>
+		<transition id="id132">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="94" y="-357">fail[input3]?</label>
+			<nail x="76" y="-340"/>
+			<nail x="272" y="-340"/>
+		</transition>
+		<transition id="id133">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-203" y="-340">fail[input3]?</label>
+			<nail x="-221" y="-323"/>
+			<nail x="17" y="-323"/>
+		</transition>
+		<transition id="id134">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-195" y="-408">disrupt[input3]?</label>
+			<nail x="-246" y="-382"/>
+			<nail x="25" y="-382"/>
+		</transition>
+		<transition id="id135">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-220" y="-374">attack_succ[input3]?</label>
+			<nail x="-238" y="-357"/>
+			<nail x="25" y="-357"/>
+		</transition>
+		<transition id="id136">
+			<source ref="id120"/>
+			<target ref="id111"/>
+			<label kind="synchronisation" x="510" y="-93">disrupt[id]!</label>
+		</transition>
+		<transition id="id137">
+			<source ref="id112"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="34" y="153">attack_fail[input2]?</label>
+			<nail x="212" y="170"/>
+			<nail x="-136" y="212"/>
+		</transition>
+		<transition id="id138">
+			<source ref="id112"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="-118" y="195">attack_fail[input3]?</label>
+			<nail x="246" y="195"/>
+			<nail x="-136" y="229"/>
+		</transition>
+		<transition id="id139">
+			<source ref="id112"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="-8" y="119">attack_fail[input1]?</label>
+			<nail x="170" y="136"/>
+			<nail x="-136" y="195"/>
+		</transition>
+		<transition id="id140">
+			<source ref="id113"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="-381" y="4">attack_fail[input3]?</label>
+			<nail x="34" y="-59"/>
+		</transition>
+		<transition id="id141">
+			<source ref="id114"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="-340" y="-102">attack_fail[input3]?</label>
+			<nail x="-358" y="-43"/>
+		</transition>
+		<transition id="id142">
+			<source ref="id119"/>
+			<target ref="id114"/>
+			<label kind="synchronisation" x="-382" y="-178">activate[input3]!</label>
+		</transition>
+		<transition id="id143">
+			<source ref="id115"/>
+			<target ref="id119"/>
+			<label kind="synchronisation" x="-603" y="-178">activate[input2]!</label>
+		</transition>
+		<transition id="id144">
+			<source ref="id117"/>
+			<target ref="id118"/>
+			<label kind="synchronisation" x="-1197" y="-170">feat_model[feature]?</label>
+		</transition>
+		<transition id="id145">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="119" y="-68">disrupt[input1]?</label>
+			<nail x="119" y="-68"/>
+			<nail x="238" y="-68"/>
+		</transition>
+		<transition id="id146">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="119" y="-127">fail[input1]?</label>
+			<nail x="119" y="-102"/>
+			<nail x="229" y="-102"/>
+		</transition>
+		<transition id="id147">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="119" y="-331">disrupt[input2]?</label>
+			<nail x="42" y="-161"/>
+			<nail x="76" y="-314"/>
+			<nail x="263" y="-314"/>
+		</transition>
+		<transition id="id148">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="94" y="-280">attack_succ[input1]?</label>
+			<nail x="76" y="-263"/>
+			<nail x="246" y="-263"/>
+		</transition>
+		<transition id="id149">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="102" y="-238">fail[input2]?</label>
+			<nail x="68" y="-212"/>
+			<nail x="255" y="-212"/>
+		</transition>
+		<transition id="id150">
+			<source ref="id113"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="8" y="42">attack_fail[input2]?</label>
+			<nail x="127" y="8"/>
+			<nail x="-144" y="178"/>
+		</transition>
+		<transition id="id151">
+			<source ref="id114"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="-297" y="-25">attack_fail[input2]?</label>
+			<nail x="-238" y="-68"/>
+		</transition>
+		<transition id="id152">
+			<source ref="id113"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="-68" y="0">attack_fail[input1]?</label>
+			<nail x="76" y="-8"/>
+		</transition>
+		<transition id="id153">
+			<source ref="id114"/>
+			<target ref="id110"/>
+			<label kind="synchronisation" x="-544" y="-51">attack_fail[input1]?</label>
+			<nail x="-408" y="-85"/>
+		</transition>
+		<transition id="id154">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-194" y="-314">disrupt[input2]?</label>
+			<nail x="-212" y="-297"/>
+			<nail x="17" y="-297"/>
+		</transition>
+		<transition id="id155">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-187" y="-289">attack_succ[input2]?</label>
+			<nail x="-204" y="-263"/>
+			<nail x="8" y="-272"/>
+		</transition>
+		<transition id="id156">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-169" y="-238">fail[input2]?</label>
+			<nail x="-187" y="-221"/>
+			<nail x="17" y="-221"/>
+		</transition>
+		<transition id="id157">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-170" y="-68">disrupt[input1]?</label>
+			<nail x="-212" y="-93"/>
+			<nail x="-204" y="-76"/>
+			<nail x="17" y="-68"/>
+		</transition>
+		<transition id="id158">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-144" y="-119">fail[input1]?</label>
+			<nail x="-187" y="-93"/>
+			<nail x="0" y="-93"/>
+		</transition>
+		<transition id="id159">
+			<source ref="id113"/>
+			<target ref="id112"/>
+			<label kind="synchronisation" x="76" y="-178">attack_succ[input2]?</label>
+		</transition>
+		<transition id="id160">
+			<source ref="id114"/>
+			<target ref="id113"/>
+			<label kind="synchronisation" x="-161" y="-178">attack_succ[input1]?</label>
+		</transition>
+		<transition id="id161">
+			<source ref="id116"/>
+			<target ref="id115"/>
+			<label kind="synchronisation" x="-824" y="-178">activate[input1]!</label>
+		</transition>
+		<transition id="id162">
+			<source ref="id118"/>
+			<target ref="id116"/>
+			<label kind="synchronisation" x="-986" y="-178">activate[id]?</label>
+			<nail x="-1020" y="-153"/>
+		</transition>
+	</template>
+	<template>
+		<name>SAND</name>
+		<parameter>int id, int feature, int input1, int input2</parameter>
+		<location id="id163" x="-450" y="-34">
+			<name x="-433" y="-51">Disr</name>
+		</location>
+		<location id="id164" x="-467" y="-263">
+			<committed/>
+		</location>
+		<location id="id165" x="-654" y="-272">
+		</location>
+		<location id="id166" x="-841" y="-272">
+			<committed/>
+		</location>
+		<location id="id167" x="-1037" y="-272">
+		</location>
+		<location id="id168" x="-1215" y="-272">
+			<committed/>
+		</location>
+		<location id="id169" x="-1411" y="-272">
+			<name x="-1487" y="-306">feature_activated</name>
+		</location>
+		<location id="id170" x="-1632" y="-272">
+			<name x="-1642" y="-306">Init</name>
+		</location>
+		<init ref="id170"/>
+		<transition id="id171">
+			<source ref="id165"/>
+			<target ref="id164"/>
+			<label kind="synchronisation" x="-637" y="-204">disrupt[input2]?</label>
+			<nail x="-654" y="-187"/>
+			<nail x="-518" y="-178"/>
+		</transition>
+		<transition id="id172">
+			<source ref="id165"/>
+			<target ref="id164"/>
+			<label kind="synchronisation" x="-636" y="-391">attack_succ[input2]?</label>
+			<nail x="-654" y="-374"/>
+			<nail x="-467" y="-374"/>
+		</transition>
+		<transition id="id173">
+			<source ref="id167"/>
+			<target ref="id166"/>
+			<label kind="synchronisation" x="-1003" y="-382">disrupt[input1]?</label>
+			<nail x="-1037" y="-365"/>
+			<nail x="-841" y="-365"/>
+		</transition>
+		<transition id="id174">
+			<source ref="id167"/>
+			<target ref="id166"/>
+			<label kind="synchronisation" x="-994" y="-195">fail[input1]?</label>
+			<nail x="-1037" y="-178"/>
+			<nail x="-841" y="-178"/>
+		</transition>
+		<transition id="id175">
+			<source ref="id164"/>
+			<target ref="id163"/>
+			<label kind="synchronisation" x="-458" y="-165">disrupt[id]!</label>
+		</transition>
+		<transition id="id176">
+			<source ref="id165"/>
+			<target ref="id164"/>
+			<label kind="synchronisation" x="-620" y="-289">fail[input2]?</label>
+		</transition>
+		<transition id="id177">
+			<source ref="id166"/>
+			<target ref="id165"/>
+			<label kind="synchronisation" x="-816" y="-289">activate[input2]!</label>
+		</transition>
+		<transition id="id178">
+			<source ref="id167"/>
+			<target ref="id166"/>
+			<label kind="synchronisation" x="-1019" y="-289">attack_succ[input1]?</label>
+		</transition>
+		<transition id="id179">
+			<source ref="id168"/>
+			<target ref="id167"/>
+			<label kind="synchronisation" x="-1197" y="-289">activate[input1]!</label>
+		</transition>
+		<transition id="id180">
+			<source ref="id169"/>
+			<target ref="id168"/>
+			<label kind="synchronisation" x="-1351" y="-238">activate[id]?</label>
+		</transition>
+		<transition id="id181">
+			<source ref="id170"/>
+			<target ref="id169"/>
+			<label kind="synchronisation" x="-1640" y="-238">feat_model[feature]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>PAND</name>
+		<parameter>int id, int feature, int input1, int input2</parameter>
+		<location id="id182" x="-365" y="272">
+			<name x="-375" y="238">Disr</name>
+		</location>
+		<location id="id183" x="-289" y="212">
+			<committed/>
+		</location>
+		<location id="id184" x="-110" y="17">
+		</location>
+		<location id="id185" x="110" y="-153">
+		</location>
+		<location id="id186" x="-161" y="-178">
+			<committed/>
+		</location>
+		<location id="id187" x="-425" y="-178">
+			<committed/>
+		</location>
+		<location id="id188" x="-704" y="-42">
+			<name x="-714" y="-76">Init</name>
+		</location>
+		<location id="id189" x="-705" y="-178">
+			<name x="-781" y="-212">feature_activated</name>
+		</location>
+		<init ref="id188"/>
+		<transition id="id190">
+			<source ref="id184"/>
+			<target ref="id183"/>
+			<label kind="synchronisation" x="-357" y="25">disrupt[input2]?</label>
+		</transition>
+		<transition id="id191">
+			<source ref="id185"/>
+			<target ref="id184"/>
+			<label kind="synchronisation" x="-119" y="-102">disrupt[input1]?</label>
+		</transition>
+		<transition id="id192">
+			<source ref="id183"/>
+			<target ref="id182"/>
+			<label kind="synchronisation" x="-357" y="187">disrupt[id]!</label>
+		</transition>
+		<transition id="id193">
+			<source ref="id184"/>
+			<target ref="id183"/>
+			<label kind="synchronisation" x="-110" y="187">fail[input2]?</label>
+			<nail x="-34" y="153"/>
+		</transition>
+		<transition id="id194">
+			<source ref="id184"/>
+			<target ref="id183"/>
+			<label kind="synchronisation" x="-535" y="0">attack_succ[input2]?</label>
+			<nail x="-391" y="-34"/>
+		</transition>
+		<transition id="id195">
+			<source ref="id185"/>
+			<target ref="id184"/>
+			<label kind="synchronisation" x="85" y="-51">fail[input1]?</label>
+			<nail x="93" y="-51"/>
+		</transition>
+		<transition id="id196">
+			<source ref="id185"/>
+			<target ref="id184"/>
+			<label kind="synchronisation" x="-263" y="-136">attack_succ[input1]?</label>
+			<nail x="-110" y="-136"/>
+		</transition>
+		<transition id="id197">
+			<source ref="id186"/>
+			<target ref="id185"/>
+			<label kind="synchronisation" x="-110" y="-195">activate[input2]!</label>
+		</transition>
+		<transition id="id198">
+			<source ref="id187"/>
+			<target ref="id186"/>
+			<label kind="synchronisation" x="-382" y="-204">activate[input1]!</label>
+		</transition>
+		<transition id="id199">
+			<source ref="id189"/>
+			<target ref="id187"/>
+			<label kind="synchronisation" x="-603" y="-195">activate[id]?</label>
+		</transition>
+		<transition id="id200">
+			<source ref="id188"/>
+			<target ref="id189"/>
+			<label kind="synchronisation" x="-697" y="-119">feat_model[feature]?</label>
+		</transition>
+	</template>
+	<template>
+		<name>FDEP</name>
+		<parameter>int id, int feature, int input1, int input2</parameter>
+		<location id="id201" x="-161" y="-136">
+		</location>
+		<location id="id202" x="-331" y="-136">
+			<committed/>
+		</location>
+		<location id="id203" x="-535" y="-136">
+			<committed/>
+		</location>
+		<location id="id204" x="-1079" y="-136">
+		</location>
+		<location id="id205" x="-731" y="-136">
+		</location>
+		<location id="id206" x="-892" y="-136">
+		</location>
+		<init ref="id204"/>
+		<transition id="id207">
+			<source ref="id204"/>
+			<target ref="id206"/>
+			<label kind="synchronisation" x="-1062" y="-170">feat_model[feature]?</label>
+		</transition>
+		<transition id="id208">
+			<source ref="id205"/>
+			<target ref="id203"/>
+			<label kind="synchronisation" x="-722" y="-161">activate[input1]?</label>
+		</transition>
+		<transition id="id209">
+			<source ref="id206"/>
+			<target ref="id205"/>
+			<label kind="synchronisation" x="-867" y="-153">activate[id]?</label>
+		</transition>
+		<transition id="id210">
+			<source ref="id203"/>
+			<target ref="id202"/>
+			<label kind="synchronisation" x="-517" y="-85">attack_succ[input1]?</label>
+			<nail x="-535" y="-68"/>
+			<nail x="-314" y="-68"/>
+		</transition>
+		<transition id="id211">
+			<source ref="id203"/>
+			<target ref="id202"/>
+			<label kind="synchronisation" x="-485" y="-127">fail[input1]?</label>
+			<nail x="-510" y="-110"/>
+			<nail x="-349" y="-110"/>
+		</transition>
+		<transition id="id212">
+			<source ref="id203"/>
+			<target ref="id202"/>
+			<label kind="synchronisation" x="-518" y="-187">disrupt[input1]?</label>
+			<nail x="-518" y="-161"/>
+			<nail x="-382" y="-161"/>
+		</transition>
+		<transition id="id213">
+			<source ref="id202"/>
+			<target ref="id201"/>
+			<label kind="synchronisation" x="-313" y="-153">disrupt[input2]!</label>
+		</transition>
+	</template>
+	<template>
+		<name>Top_event</name>
+		<parameter>int id, int feature</parameter>
+		<location id="id214" x="399" y="-102">
+			<name x="389" y="-136">Goal</name>
+		</location>
+		<location id="id215" x="246" y="-102">
+			<committed/>
+		</location>
+		<location id="id216" x="-102" y="-102">
+			<name x="-178" y="-136">waiting_disrupt</name>
+		</location>
+		<location id="id217" x="-561" y="-102">
+			<name x="-571" y="-136">Init</name>
+			<committed/>
+		</location>
+		<location id="id218" x="-289" y="-102">
+			<name x="-365" y="-136">feature_activated</name>
+			<urgent/>
+		</location>
+		<init ref="id217"/>
+		<transition id="id219">
+			<source ref="id217"/>
+			<target ref="id218"/>
+			<label kind="synchronisation" x="-535" y="-85">feat_model[feature]?</label>
+		</transition>
+		<transition id="id220">
+			<source ref="id216"/>
+			<target ref="id215"/>
+			<label kind="synchronisation" x="8" y="-93">attack_succ[id]?</label>
+		</transition>
+		<transition id="id221">
+			<source ref="id215"/>
+			<target ref="id214"/>
+			<label kind="synchronisation" x="289" y="-136">c!</label>
+		</transition>
+		<transition id="id222">
+			<source ref="id216"/>
+			<target ref="id215"/>
+			<label kind="synchronisation" x="59" y="-136">disrupt[id]?</label>
+		</transition>
+		<transition id="id223">
+			<source ref="id218"/>
+			<target ref="id216"/>
+			<label kind="synchronisation" x="-255" y="-85">activate[id]!</label>
+		</transition>
+	</template>
+	<system>// Place feature model activation here
+// one feature must be activated via top_event (in this case ID 100 for the room)
+//Mapping gives feature name from FeatureIDE and according ID in UPPAAL
+/**FM_ID_MAPPING
+Pipeline:pipeline:1
+Pipe:pipe:2
+Intersection:intersection:3
+Pump:pump:4
+Valve:valve:5
+RTU:rtu:6
+CC_Link_A:ccLinkA:7
+CC_Link_B:ccLinkB:8
+Intersection_Valve:intersectionValve:9
+CC:cc:10
+CC_Link:ccLink:11
+CC_Output_Link:ccOutputLink:12
+Output_Sensor:outputSensor:13
+RTU_Output_Link:rtuOutputLink:14
+RTU_Links:rtuLinks:15
+Sensor:sensor:16
+CC_Input_Link:ccInputLink:17
+Input_Sensor:inputSensor:18
+RTU_Input_Link:rtuInputLink:19
+Main_Pump:mainPump:20
+FM_ID_MAPPING**/
+
+/**AUTO_GENERATED_FEATURE_ACTIVATIONS**/
+pipeline = FM_activate(1); // Pipeline
+pipe = FM_activate(2); // Pipe
+intersection = FM_activate(3); // Intersection
+pump = FM_deactivate(4); // Pump
+valve = FM_activate(5); // Valve
+rtu = FM_activate(6); // RTU
+ccLinkA = FM_activate(7); // CC Link A
+ccLinkB = FM_activate(8); // CC Link B
+intersectionValve = FM_activate(9); // Intersection Valve
+cc = FM_activate(10); // CC
+ccLink = FM_activate(11); // CC Link
+ccOutputLink = FM_activate(12); // CC Output Link
+outputSensor = FM_activate(13); // Output Sensor
+rtuOutputLink = FM_activate(14); // RTU Output Link
+rtuLinks = FM_activate(15); // RTULinks
+sensor = FM_activate(16); // Sensor
+ccInputLink = FM_activate(17); // CC Input Link
+inputSensor = FM_activate(18); // Input Sensor
+rtuInputLink = FM_activate(19); // RTU Input Link
+mainPump = FM_activate(20); // Main Pump
+/**AUTO_GENERATED_FEATURE_ACTIVATIONS**/
+
+// Nodes
+activate_always_on_feature = FM_activate(0);
+top_event = Top_event(/*child*/ 1, 0); // Pollution
+
+//BE_expo(int id, int feature, double lambda, int p_succ, int p_fail, int a, int r, bool Enable)
+jammingComBetweenRTUs = BE_expo(/*id*/ 65, /*feature*/ 15, /*lambda_execution*/ 1, /*weight_success*/ 1, /*weight_fail*/ 0, 0, 0, 1); // Jamming com between RTUs
+noReflexAction_d = BE_expo(/*id*/ 64, /*feature*/ 6, /*failureRate*/ 1, 1, 0, 0, 0, 1); // No reflex action
+
+sabotageMainPump = BE_expo(/*id*/ 57, /*feature*/ 20, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 9, 0, 0, 1); // Sabotage Main Pump
+manipulateInputRTU = BE_expo(/*id*/ 56, /*feature*/ 19, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 1, 0, 0, 1); // Manipulate Input RTU
+destroyInputSensor = BE_expo(/*id*/ 55, /*feature*/ 18, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 1, 0, 0, 1); // Destroy Input Sensor
+manipulateInputCCLink = BE_expo(/*id*/ 54, /*feature*/ 17, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 1, 0, 0, 1); // Manipulate Input CC Link
+falsifyInstructionsToEquipments = BE_expo(/*id*/ 53, /*feature*/ 6, /*lambda_execution*/ 0.7, /*weight_success*/ 3, /*weight_fail*/ 1, 0, 0, 1); // Falsify Instructions to Equipments
+falsifyDataToCCs = BE_expo(/*id*/ 52, /*feature*/ 11, /*lambda_execution*/ 0.6, /*weight_success*/ 3236, /*weight_fail*/ 6473, 0, 0, 1); // Falsify Data to CCs
+falsifyDataToRTUs = BE_expo(/*id*/ 51, /*feature*/ 15, /*lambda_execution*/ 0.6, /*weight_success*/ 3, /*weight_fail*/ 1, 0, 0, 1); // Falsify Data to RTUs
+falsifySensorMeasure = BE_expo(/*id*/ 50, /*feature*/ 16, /*lambda_execution*/ 0.4, /*weight_success*/ 3, /*weight_fail*/ 1, 0, 0, 1); // Falsify Sensor Measure
+reportFalseData = BE_expo(/*id*/ 49, /*feature*/ 15, /*lambda_execution*/ 0.4, /*weight_success*/ 3, /*weight_fail*/ 1, 0, 0, 1); // Report False Data
+sendFalseInstructions = BE_expo(/*id*/ 48, /*feature*/ 15, /*lambda_execution*/ 0.4, /*weight_success*/ 3236, /*weight_fail*/ 6473, 0, 0, 1); // Send False Instructions
+
+falsifyCCInstructions = BE_expo(/*id*/ 46, /*feature*/ 11, /*lambda_execution*/ 0.04, /*weight_success*/ 6473, /*weight_fail*/ 3236, 0, 0, 1); // Falsify CC Instructions
+manipulateOutputRTU = BE_expo(/*id*/ 45, /*feature*/ 14, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 1, 0, 0, 1); // Manipulate Output RTU
+manipulateOutputSensor = BE_expo(/*id*/ 44, /*feature*/ 13, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 1, 0, 0, 1); // Manipulate Output Sensor
+manipulateOutputCCLink = BE_expo(/*id*/ 43, /*feature*/ 12, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 1, 0, 0, 1); // Manipulate Output CC Link
+accessPipelineStartPoint = BE_expo(/*id*/ 39, /*feature*/ 0, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 3, 0, 0, 1); // Access Pipeline Start Point
+
+accessRTU_g = BE_expo(/*id*/ 37, /*feature*/ 6, /*lambda_execution*/ 0.208, /*weight_success*/ 1, /*weight_fail*/ 3, 0, 0, 1); // Access RTU
+linkSensorsRTU = BE_expo(/*id*/ 35, /*feature*/ 6, /*lambda_execution*/ 0.00231, /*weight_success*/ 3, /*weight_fail*/ 1, 0, 0, 1); // Link Sensors RTU
+linkRTUAndCC = BE_expo(/*id*/ 33, /*feature*/ 11, /*lambda_execution*/ 0.083, /*weight_success*/ 1, /*weight_fail*/ 3, 0, 0, 1); // Link RTU and CC
+accessCC = BE_expo(/*id*/ 31, /*feature*/ 10, /*lambda_execution*/ 0.41, /*weight_success*/ 1, /*weight_fail*/ 4, 0, 0, 1); // Access CC
+closeValve = BE_expo(/*id*/ 21, /*feature*/ 5, /*lambda_execution*/ 0.01, /*weight_success*/ 3, /*weight_fail*/ 1, 0, 0, 1); // Close Valve
+highPump = BE_expo(/*id*/ 20, /*feature*/ 4, /*lambda_execution*/ 0.01, /*weight_success*/ 4, /*weight_fail*/ 1, 0, 0, 1); // High Pump
+understandOperations = BE_expo(/*id*/ 7, /*feature*/ 1, /*lambda_execution*/ 0.208, /*weight_success*/ 6473, /*weight_fail*/ 3236, 0, 0, 1); // Understand Operations
+accessOutputPoint = BE_expo(/*id*/ 29, /*feature*/ 0, /*lambda_execution*/ 0.4, /*weight_success*/ 1, /*weight_fail*/ 3, 0, 0, 1); // Access Output Point
+
+//BE_instantfail(int id, int feature, int p_succ, int[0,10000000] p_fail)
+ccrtuCommFails = BE_instantfail(/*id*/ 63, /*feature*/ 11, /*weight_failure*/ 1, /*weight_unfailure*/ 2169); // CC RTU Comm fails
+faultyOperator = BE_instantfail(/*id*/ 62, /*feature*/ 1, /*weight_failure*/ 1, /*weight_unfailure*/ 4329); // Faulty Operator
+ccFails = BE_instantfail(/*id*/ 61, /*feature*/ 10, /*weight_failure*/ 1, /*weight_unfailure*/ 19607); // CC Fails
+faultySensorMeasure = BE_instantfail(/*id*/ 60, /*feature*/ 16, /*weight_failure*/ 1, /*weight_unfailure*/ 4329); // Faulty Sensor Measure
+interRTUCommFails = BE_instantfail(/*id*/ 59, /*feature*/ 15, /*weight_failure*/ 1, /*weight_unfailure*/ 14084); // Inter RTU Comm fails
+noReflexAction = BE_instantfail(/*id*/ 58, /*feature*/ 6, /*weight_failure*/ 1, /*weight_unfailure*/ 9900); // No Reflex Action
+
+intersectionValveFail = BE_instantfail(/*id*/ 28, /*feature*/ 9, /*weight_failure*/ 1, /*weight_unfailure*/ 9900); // Intersection Valve Fail
+outputSideBCCFail = BE_instantfail(/*id*/ 27, /*feature*/ 8, /*weight_failure*/ 1, /*weight_unfailure*/ 9900); // Output Side B CC Fail
+outputSideACCFail = BE_instantfail(/*id*/ 26, /*feature*/ 7, /*weight_failure*/ 1, /*weight_unfailure*/ 999); // Output Side A CC Fail
+pumpFails = BE_instantfail(/*id*/ 25, /*feature*/ 4, /*weight_failure*/ 1, /*weight_unfailure*/ 90909); // Pump Fails
+valveFails = BE_instantfail(/*id*/ 24, /*feature*/ 5, /*weight_failure*/ 0, /*weight_unfailure*/ 1); // Valve fails
+rtuFails = BE_instantfail(/*id*/ 22, /*feature*/ 6, /*weight_failure*/ 1, /*weight_unfailure*/ 7194); // RTU fails
+pipeAccidentalBreakdown = BE_instantfail(/*id*/ 10, /*feature*/ 2, /*weight_failure*/ 1, /*weight_unfailure*/ 80645); // Pipe accidental breakdown
+
+//Ors
+deactivateReflexAction = OR(/*id*/ 47, /*feature*/ 0, /*input0*/ 64, /*input1*/ 65); // Deactivate reflex action
+or2_p = OR(/*id*/ 1, /*feature*/ 0, /*input0*/ 2, /*input1*/ 3); //
+pipelineBreak = OR(/*id*/ 5, /*feature*/ 0, /*input0*/ 9, /*input1*/ 10); // Pipeline break
+noRTUReaction = OR(/*id*/ 23, /*feature*/ 0, /*input0*/ 41, /*input1*/ 42); // No RTU reaction
+onDemandFail = OR(/*id*/ 12, /*feature*/ 0, /*input0*/ 24, /*input1*/ 25); // On demand fail
+noInstructionsFromRTU = OR(/*id*/ 11, /*feature*/ 0, /*input0*/ 22, /*input1*/ 23); // No instructions from RTU
+
+protectionFailure = OR(/*id*/ 6, /*feature*/ 0, /*input0*/ 11, 106); // Protection failure
+protectionFailure_2 = OR(/*id*/ 106, /*feature*/ 0, /*input1*/ 12, /*input2*/ 13); // Protection failure
+
+noReflexByRTU = OR(/*id*/ 41, /*feature*/ 0, /*input0*/ 58, 141); // No reflex by RTU
+noReflexByRTU_2 = OR(/*id*/ 141, /*feature*/ 0, /*input1*/ 59, /*input2*/ 60); // No reflex by RTU
+
+or3_d = OR(/*id*/ 30, /*feature*/ 0, /*input0*/ 43, 130); // 
+or3_d_2 = OR(/*id*/ 130, /*feature*/ 0, /*input1*/ 44, /*input2*/ 45); // 
+
+intersectionFailure = OR(/*id*/ 13, /*feature*/ 3, /*input0*/ 26, 113); // Intersection Failure
+intersectionFailure_2 = OR(/*id*/ 113, /*feature*/ 3,/*input1*/ 27, /*input2*/ 28); // Intersection Failure
+
+or4_I = OR(/*id*/ 40, /*feature*/ 0, /*input0*/ 54, 140); // 
+or4_I_2 = OR(/*id*/ 140, /*feature*/ 0, /*input1*/ 55, 240); // 
+or4_I_3 = OR(/*id*/ 240, /*feature*/ 0, /*input2*/ 56, /*input3*/ 57); // 
+
+noInstructionsCc = OR(/*id*/ 42, /*feature*/ 0, /*input0*/ 60, 142); // No instructions cc
+noInstructionsCc_2 = OR(/*id*/ 142, /*feature*/ 0, /*input1*/ 61, 242); // No instructions cc
+noInstructionsCc_3 = OR(/*id*/ 242, /*feature*/ 0, /*input2*/ 62, /*input3*/ 63); // No instructions cc
+
+accessSCADA = OR(/*id*/ 8, /*feature*/ 0, /*input0*/ 14, 108); // Access SCADA
+accessSCADA_2 = OR(/*id*/ 108, /*feature*/ 0, /*input1*/ 15, 208); // Access SCADA
+accessSCADA_3 = OR(/*id*/ 208, /*feature*/ 0, /*input2*/ 16, 308); // Access SCADA
+accessSCADA_4 = OR(/*id*/ 308, /*feature*/ 0, /*input3*/ 17, 408); // Access SCADA
+accessSCADA_5 = OR(/*id*/ 408, /*feature*/ 0, /*input4*/ 18, /*input5*/ 19); // Access SCADA
+
+//Ands
+attackPreparation3 = AND(/*id*/ 36, /*feature*/ 0, /*input0*/ 47, /*input1*/ 50); // Attack preparation 3
+attackPreparation1 = AND(/*id*/ 32, /*feature*/ 0, /*input0*/ 46, /*input1*/ 47); // Attack preparation 1
+
+falsifyOutput = AND(/*id*/ 38, /*feature*/ 0, /*input0*/ 51, 138); // Falsify output
+falsifyOutput_2 = AND(/*id*/ 138, /*feature*/ 0, /*input1*/ 52, /*input2*/ 53); // Falsify output
+
+attackPreparation2 = AND(/*id*/ 34, /*feature*/ 0, /*input0*/ 47, 134); // Attack preparation 2
+attackPreparation2_2 = AND(/*id*/ 134, /*feature*/ 0, /*input1*/ 48, /*input2*/ 49); // Attack preparation 2
+
+accessRTU = SAND(/*id*/ 18, /*feature*/ 0, /*input0*/ 37, /*input1*/ 38); // Access RTU
+accessComLinkSensorsRTU = SAND(/*id*/ 17, /*feature*/ 0, /*input0*/ 35, /*input1*/ 36); // Access com link sensors RTU
+sand2_e = SAND(/*id*/ 16, /*feature*/ 0, /*input0*/ 33, /*input1*/ 34); // 
+cc_G = SAND(/*id*/ 15, /*feature*/ 0, /*input0*/ 31, /*input1*/ 32); // CC
+pipelineStartPoint = SAND(/*id*/ 19, /*feature*/ 0, /*input0*/ 39, /*input1*/ 40); // Pipeline Start Point
+waterhammerAttack = SAND(/*id*/ 9, /*feature*/ 0, /*input0*/ 20, /*input1*/ 21); // Waterhammer attack
+outputPoint = SAND(/*id*/ 14, /*feature*/ 0, /*input0*/ 29, /*input1*/ 30); // Output Point
+pipeBreakAndProtectionFail = SAND(/*id*/ 3, /*feature*/ 0, /*input0*/ 5, /*input1*/ 6); // Pipe break and protection fail
+
+sand3_U = SAND(/*id*/ 4, /*feature*/ 0, /*input0*/ 7, /*input1*/ 104); // 
+sand3_U_2 = SAND(/*id*/ 104, /*feature*/ 0, /*input1*/ 8, /*input2*/ 9); // 
+
+attackAndPipeFail = PAND(/*id*/ 2, /*feature*/ 0, /*input0*/ 4, /*input1*/ 5); // Attack and Pipe Fail
+
+
+system
+//feature_activations
+activate_always_on_feature, pipeline, pipe, intersection, pump, valve, rtu, ccLinkA, ccLinkB, intersectionValve,
+cc, ccLink, ccOutputLink, outputSensor, rtuOutputLink, rtuLinks, sensor, ccInputLink, inputSensor, rtuInputLink, mainPump,
+
+top_event,
+
+//or_gates
+deactivateReflexAction, or2_p, pipelineBreak, noRTUReaction, onDemandFail, noInstructionsFromRTU,
+protectionFailure, protectionFailure_2, noReflexByRTU, noReflexByRTU_2, or3_d, or3_d_2, intersectionFailure, intersectionFailure_2,
+or4_I, or4_I_2, or4_I_3, noInstructionsCc, noInstructionsCc_2, noInstructionsCc_3,
+accessSCADA, accessSCADA_2, accessSCADA_3, accessSCADA_4, accessSCADA_5,
+
+//and_gates
+attackPreparation3, attackPreparation1, falsifyOutput, falsifyOutput_2, attackPreparation2, attackPreparation2_2,
+
+//sand_gates
+accessRTU, accessComLinkSensorsRTU, sand2_e, cc_G, pipelineStartPoint, waterhammerAttack, outputPoint, pipeBreakAndProtectionFail,
+sand3_U, sand3_U_2, attackAndPipeFail,
+
+//attacks
+jammingComBetweenRTUs, noReflexAction_d,
+sabotageMainPump, manipulateInputRTU, destroyInputSensor, manipulateInputCCLink, falsifyInstructionsToEquipments, falsifyDataToCCs, falsifyDataToRTUs, falsifySensorMeasure, reportFalseData, sendFalseInstructions,
+falsifyCCInstructions, manipulateOutputRTU, manipulateOutputSensor, manipulateOutputCCLink, accessPipelineStartPoint,
+accessRTU_g, linkSensorsRTU, linkRTUAndCC, accessCC, closeValve, highPump, understandOperations, accessOutputPoint,
+ccrtuCommFails, faultyOperator, ccFails, faultySensorMeasure, interRTUCommFails, noReflexAction,
+intersectionValveFail, outputSideBCCFail, outputSideACCFail, pumpFails, valveFails, rtuFails, pipeAccidentalBreakdown;
+
+</system>
+	<queries>
+		<option key="--extrapolation" value="1"/>
+		<option key="--exploration" value="0"/>
+		<option key="--beta" value="0.005"/>
+		<option key="--state-representation" value="3"/>
+		<option key="--discretization" value="0.001"/>
+		<option key="--u1" value="1.01"/>
+		<option key="--u0" value="0.99"/>
+		<option key="--truncation-error" value="0.001"/>
+		<option key="--filter" value="2"/>
+		<option key="--lower-delta" value="0.001"/>
+		<option key="--alpha" value="0.005"/>
+		<option key="--statespace-consumption" value="0"/>
+		<option key="--truncation-time-error" value="0.001"/>
+		<option key="--upper-delta" value="0.001"/>
+		<option key="--epsilon" value="0.005"/>
+		<query>
+			<formula>Pr[t&lt;=1000](&lt;&gt;top_event.Goal)</formula>
+			<comment>Automatically generated query</comment>
+			<option key="--extrapolation" value="1"/>
+			<option key="--exploration" value="0"/>
+			<option key="--beta" value="5.0E-4"/>
+			<option key="--state-representation" value="3"/>
+			<option key="--discretization" value="0.001"/>
+			<option key="--u1" value="1.01"/>
+			<option key="--u0" value="0.99"/>
+			<option key="--truncation-error" value="0.001"/>
+			<option key="--filter" value="2"/>
+			<option key="--lower-delta" value="0.001"/>
+			<option key="--alpha" value="5.0E-4"/>
+			<option key="--statespace-consumption" value="0"/>
+			<option key="--truncation-time-error" value="0.001"/>
+			<option key="--upper-delta" value="0.001"/>
+			<option key="--epsilon" value="5.0E-4"/>
+			<result outcome="maybe_true" type="interval" value="≤ 0.000499999 (99.95% CI)" timestamp="2026-09-15 13:48:47 +0200">
+				<option key="--extrapolation" value="1"/>
+				<option key="--exploration" value="0"/>
+				<option key="--beta" value="5.0E-4"/>
+				<option key="--state-representation" value="3"/>
+				<option key="--discretization" value="0.001"/>
+				<option key="--u1" value="1.01"/>
+				<option key="--u0" value="0.99"/>
+				<option key="--truncation-error" value="0.001"/>
+				<option key="--filter" value="2"/>
+				<option key="--lower-delta" value="0.001"/>
+				<option key="--alpha" value="5.0E-4"/>
+				<option key="--statespace-consumption" value="0"/>
+				<option key="--truncation-time-error" value="0.001"/>
+				<option key="--upper-delta" value="0.001"/>
+				<option key="--epsilon" value="5.0E-4"/>
+				<details>≤ 0.000499999 (99.95% CI)</details>
+			</result>
+		</query>
+	</queries>
+</nta>

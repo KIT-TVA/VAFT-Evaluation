@@ -1,0 +1,6 @@
+project	sample_size	mean_rank_among_all_configurations	median_rank_among_all_configurations	mean_disruption_probability	median_disruption_probability	total_configurations
+BodyComfortSystem	all_configurations	1.0	1.0	0.009128645	0.009128645	11616
+BodyComfortSystem	N726	8.36	1.0	0.0091276087	0.009128645	11616
+BodyComfortSystem	N1452	2.26	1.0	0.009128577199999998	0.009128645	11616
+BodyComfortSystem	N2904	1.0	1.0	0.009128644999999998	0.009128645	11616
+BodyComfortSystem	N5808	1.0	1.0	0.009128644999999998	0.009128645	11616

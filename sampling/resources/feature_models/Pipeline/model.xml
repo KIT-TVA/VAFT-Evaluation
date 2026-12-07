@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<properties>
+		<graphics key="autolayoutconstraints" value="false"/>
+		<graphics key="legendautolayout" value="true"/>
+		<graphics key="showconstraints" value="true"/>
+		<graphics key="showshortnames" value="false"/>
+		<graphics key="layout" value="horizontal"/>
+		<graphics key="showcollapsedconstraints" value="true"/>
+		<graphics key="legendhidden" value="false"/>
+		<graphics key="layoutalgorithm" value="1"/>
+	</properties>
+	<struct>
+		<and abstract="true" mandatory="true" name="Pipeline">
+			<feature mandatory="true" name="SCADA"/>
+			<feature mandatory="true" name="CC"/>
+			<and abstract="true" name="MiddleSection">
+				<graphics key="collapsed" value="false"/>
+				<or abstract="true" mandatory="true" name="Equipment">
+					<feature name="Pump"/>
+					<feature name="Valve"/>
+				</or>
+				<and mandatory="true" name="RTU">
+					<feature name="CC Link"/>
+					<feature name="Sensor"/>
+					<feature name="RTU Links"/>
+				</and>
+				<feature mandatory="true" name="Pipe"/>
+				<and abstract="true" name="Intersection">
+					<and mandatory="true" name="Output Pipe A">
+						<feature name="CC Link A"/>
+					</and>
+					<and mandatory="true" name="Output Pipe B">
+						<feature name="CC Link B"/>
+					</and>
+					<and mandatory="true" name="Input Pipe">
+						<feature name="Intersection Valve"/>
+					</and>
+				</and>
+			</and>
+			<and abstract="true" mandatory="true" name="Start Section">
+				<feature mandatory="true" name="Feeder Valve"/>
+				<feature name="Main Pump"/>
+				<and mandatory="true" name="Input RTU">
+					<feature name="CC Input Link"/>
+					<feature name="Input Sensor"/>
+					<feature name="RTU Input Link"/>
+				</and>
+			</and>
+			<and abstract="true" mandatory="true" name="End Section">
+				<feature mandatory="true" name="Output Tank"/>
+				<and mandatory="true" name="Output RTU">
+					<feature name="CC Output Link"/>
+					<feature name="Output Sensor"/>
+					<feature name="RTU Output Link"/>
+				</and>
+			</and>
+		</and>
+	</struct>
+</featureModel>

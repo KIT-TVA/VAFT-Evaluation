@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.5.1'
+}
+
+group = 'edu.kit'
+version = '1.0'
+
+def mainClassName = 'edu.kit.vaft.VAFTEvaluation'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // FeatureIDE and the libraries it needs (sat4j, uvl-parser, antlr) are not on Maven Central
+    implementation fileTree(dir: 'libs', include: '*.jar')
+
+    implementation 'org.jsoup:jsoup:1.22.1'
+    implementation 'info.picocli:picocli:4.7.7'
+    // Checks the picocli annotations at compile time
+    annotationProcessor 'info.picocli:picocli-codegen:4.7.7'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ["-Aproject=${project.group}/${project.name}"]
+}
+
+// Only one jar is built: build/libs/vaft-evaluation.jar, executable and with all dependencies
+//   java -jar build/libs/vaft-evaluation.jar --help
+// The plain jar without dependencies cannot be run with java -jar, so it is not built.
+tasks.named('jar') {
+    enabled = false
+}
+
+shadowJar {
+    archiveBaseName.set('vaft-evaluation')
+    archiveVersion.set('')
+    archiveClassifier.set('')
+    manifest {
+        // Main-Class makes the jar executable; the version is read by the tool (--version, tool_version in the logs)
+        attributes 'Main-Class': mainClassName,
+                'Implementation-Title': project.name,
+                'Implementation-Version': project.version
+    }
+    // Manifests and signatures of the bundled libraries must not end up in the jar
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/*.EC'
+}
+
+// ./gradlew build and ./gradlew assemble also build the executable jar
+tasks.named('assemble') {
+    dependsOn shadowJar
+}

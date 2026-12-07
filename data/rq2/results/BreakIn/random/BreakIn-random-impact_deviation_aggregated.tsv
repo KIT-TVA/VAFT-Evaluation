@@ -1,0 +1,5 @@
+project	sample_size	features_with_configuration_pairs	deviations	mean_total_configuration_pairs	mean_configuration_pairs_per_sample	mean_signed_deviation	median_signed_deviation	mean_absolute_deviation	median_absolute_deviation
+BreakIn	N1	0	0	5.0	0.0				
+BreakIn	N2	1	1	5.0	0.01	-1.39e-05	-1.39e-05	1.39e-05	1.39e-05
+BreakIn	N5	2	29	5.0	0.32	4.324931e-06	8.2e-06	1.8992448e-05	9.8e-06
+BreakIn	N10	2	75	5.0	1.08	-1.50538e-07	8.2e-06	2.5587729e-05	1.39e-05

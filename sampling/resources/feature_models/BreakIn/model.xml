@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<properties>
+		<graphics key="autolayoutconstraints" value="false"/>
+		<graphics key="legendautolayout" value="true"/>
+		<graphics key="showconstraints" value="true"/>
+		<graphics key="showshortnames" value="false"/>
+		<graphics key="layout" value="horizontal"/>
+		<graphics key="showcollapsedconstraints" value="true"/>
+		<graphics key="legendhidden" value="false"/>
+		<graphics key="layoutalgorithm" value="1"/>
+	</properties>
+	<struct>
+		<and abstract="true" mandatory="true" name="BreakIn">
+			<or abstract="true" mandatory="true" name="Door">
+				<graphics key="collapsed" value="false"/>
+				<feature name="FrontDoor"/>
+				<feature name="BackDoor"/>
+			</or>
+			<alt abstract="true" name="FrontWindow">
+				<graphics key="collapsed" value="false"/>
+				<feature name="FrontSliding"/>
+				<feature name="FrontTilt+Turn"/>
+			</alt>
+			<alt abstract="true" name="BackWindow">
+				<graphics key="collapsed" value="false"/>
+				<feature name="BackSliding"/>
+				<feature name="BackTilt+Turn"/>
+			</alt>
+			<and name="Balcony">
+				<graphics key="collapsed" value="false"/>
+				<feature mandatory="true" name="BalconyWindow"/>
+			</and>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<not>
+				<conj>
+					<var>BackDoor</var>
+					<var>Balcony</var>
+				</conj>
+			</not>
+		</rule>
+		<rule>
+			<conj>
+				<imp>
+					<var>BackSliding</var>
+					<var>FrontSliding</var>
+				</imp>
+				<imp>
+					<var>BackTilt+Turn</var>
+					<var>FrontTilt+Turn</var>
+				</imp>
+			</conj>
+		</rule>
+	</constraints>
+</featureModel>

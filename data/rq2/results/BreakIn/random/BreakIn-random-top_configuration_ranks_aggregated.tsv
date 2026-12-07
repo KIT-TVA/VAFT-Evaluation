@@ -1,0 +1,2 @@
+project	sample_size	mean_rank_among_all_configurations	median_rank_among_all_configurations	mean_disruption_probability	median_disruption_probability	total_configurations
+BreakIn	all_configurations	1	1	0.03240955	0.03240955	12

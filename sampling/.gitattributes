@@ -1,0 +1,5 @@
+# Keep the line endings the scripts need, also when the repository is checked out on Windows
+gradlew text eol=lf
+*.sh    text eol=lf
+*.bat   text eol=crlf
+*.jar   binary

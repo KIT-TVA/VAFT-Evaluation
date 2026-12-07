@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+	<feature automatic="selected" name="BreakIn"/>
+	<feature automatic="selected" name="Door"/>
+	<feature manual="selected" name="FrontDoor"/>
+	<feature name="BackDoor"/>
+	<feature name="FrontWindow"/>
+	<feature name="FrontSliding"/>
+	<feature name="FrontTilt+Turn"/>
+	<feature name="BackWindow"/>
+	<feature name="BackSliding"/>
+	<feature name="BackTilt+Turn"/>
+	<feature name="Balcony"/>
+	<feature name="BalconyWindow"/>
+</configuration>

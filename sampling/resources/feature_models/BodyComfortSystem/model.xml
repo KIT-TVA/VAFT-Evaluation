@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<properties>
+		<graphics key="autolayoutconstraints" value="false"/>
+		<graphics key="legendautolayout" value="true"/>
+		<graphics key="showconstraints" value="true"/>
+		<graphics key="showshortnames" value="false"/>
+		<graphics key="layout" value="horizontal"/>
+		<graphics key="showcollapsedconstraints" value="true"/>
+		<graphics key="legendhidden" value="false"/>
+		<graphics key="layoutalgorithm" value="1"/>
+	</properties>
+	<struct>
+		<and abstract="true" mandatory="true" name="BodyComfortSystem">
+			<and mandatory="true" name="Human Machine Interface">
+				<graphics key="collapsed" value="false"/>
+				<or abstract="true" name="Status LED">
+					<graphics key="collapsed" value="false"/>
+					<feature name="LED Alarm System"/>
+					<feature name="LED Finger Protection"/>
+					<feature name="LED Central Locking System"/>
+					<feature name="LED Power Window"/>
+					<feature name="LED Exterior Mirror"/>
+					<feature name="LED Heatable"/>
+				</or>
+			</and>
+			<and mandatory="true" name="Door System">
+				<graphics key="collapsed" value="false"/>
+				<and abstract="true" mandatory="true" name="Power Window">
+					<graphics key="collapsed" value="false"/>
+					<or abstract="true" mandatory="true" name="Type">
+						<graphics key="collapsed" value="false"/>
+						<feature name="Automatic Power Window"/>
+						<feature name="Manual Power Window"/>
+					</or>
+					<feature mandatory="true" name="Finger Protection"/>
+				</and>
+				<and mandatory="true" name="Exterior Mirror">
+					<graphics key="collapsed" value="false"/>
+					<feature mandatory="true" name="Electric"/>
+					<feature name="Heatable"/>
+				</and>
+			</and>
+			<and abstract="true" name="Security">
+				<graphics key="collapsed" value="false"/>
+				<and name="Alarm System">
+					<graphics key="collapsed" value="false"/>
+					<feature name="Interior Monitoring"/>
+				</and>
+				<and name="Central Locking System">
+					<graphics key="collapsed" value="false"/>
+					<feature name="Automatic Locking System"/>
+				</and>
+				<and name="Remote Control Key">
+					<graphics key="collapsed" value="false"/>
+					<feature name="Control Alarm System"/>
+					<feature name="Safety Function"/>
+					<feature name="Control Automatic Power Window"/>
+					<feature name="Adjust Exterior Mirror"/>
+				</and>
+			</and>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>LED Alarm System</var>
+				<var>Alarm System</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>LED Central Locking System</var>
+				<var>Central Locking System</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>LED Heatable</var>
+				<var>Heatable</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Control Alarm System</var>
+				<var>Alarm System</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Remote Control Key</var>
+				<var>Central Locking System</var>
+			</imp>
+		</rule>
+		<rule>
+			<disj>
+				<conj>
+					<var>Manual Power Window</var>
+					<not>
+						<var>Control Automatic Power Window</var>
+					</not>
+				</conj>
+				<conj>
+					<not>
+						<var>Manual Power Window</var>
+					</not>
+					<var>Control Automatic Power Window</var>
+				</conj>
+			</disj>
+		</rule>
+	</constraints>
+</featureModel>

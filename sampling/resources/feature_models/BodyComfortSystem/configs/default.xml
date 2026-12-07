@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+	<feature automatic="selected" name="BodyComfortSystem"/>
+	<feature automatic="selected" name="Human Machine Interface"/>
+	<feature name="Status LED"/>
+	<feature name="LED Alarm System"/>
+	<feature name="LED Finger Protection"/>
+	<feature name="LED Central Locking System"/>
+	<feature name="LED Power Window"/>
+	<feature name="LED Exterior Mirror"/>
+	<feature name="LED Heatable"/>
+	<feature automatic="selected" name="Door System"/>
+	<feature automatic="selected" name="Power Window"/>
+	<feature automatic="selected" name="Type"/>
+	<feature name="Automatic Power Window"/>
+	<feature manual="selected" name="Manual Power Window"/>
+	<feature automatic="selected" name="Finger Protection"/>
+	<feature automatic="selected" name="Exterior Mirror"/>
+	<feature automatic="selected" name="Electric"/>
+	<feature name="Heatable"/>
+	<feature automatic="selected" manual="selected" name="Security"/>
+	<feature name="Alarm System"/>
+	<feature name="Interior Monitoring"/>
+	<feature automatic="selected" manual="selected" name="Central Locking System"/>
+	<feature name="Automatic Locking System"/>
+	<feature manual="selected" name="Remote Control Key"/>
+	<feature name="Control Alarm System"/>
+	<feature name="Safety Function"/>
+	<feature automatic="unselected" name="Control Automatic Power Window"/>
+	<feature name="Adjust Exterior Mirror"/>
+</configuration>

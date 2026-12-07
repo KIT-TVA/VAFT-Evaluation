@@ -1,0 +1,5 @@
+# Python 3.9 or newer (tested with Python 3.12); minimum versions of the libraries
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.5
+scipy>=1.9   # only ex1_parse_data.py (Wasserstein distance)

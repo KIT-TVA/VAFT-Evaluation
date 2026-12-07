@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+	<feature manual="selected" name="BreakIn"/>
+	<feature manual="selected" name="Door"/>
+	<feature manual="selected" name="FrontDoor"/>
+	<feature manual="unselected" name="BackDoor"/>
+	<feature manual="selected" name="FrontWindow"/>
+	<feature manual="unselected" name="FrontSliding"/>
+	<feature manual="selected" name="FrontTilt+Turn"/>
+	<feature manual="unselected" name="BackWindow"/>
+	<feature manual="unselected" name="BackSliding"/>
+	<feature manual="unselected" name="BackTilt+Turn"/>
+	<feature manual="selected" name="Balcony"/>
+	<feature manual="selected" name="Balcony Window"/>
+</configuration>

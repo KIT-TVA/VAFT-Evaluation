@@ -1,0 +1,7 @@
+# Set up by rq1.py / rq2.py
+/uppaal/
+scripts/.venv/
+__pycache__/
+
+# Generated UPPAAL projects can be large; they can be recreated from the configurations file next to each log
+data/*/runs/*/uppaal_projects/
